@@ -1,0 +1,21 @@
+// use prisma-8
+
+capabilities {
+  +sqlite3_39
+  +sqliteDriver
+}
+
+model User {
+  id                  Int       @id @default(autoincrement())
+  fullName            String
+  email               String    @unique
+  passwordHash        String
+  role                String    @default("Student")
+  isVerified          Boolean   @default(false)
+  otpCode             String?
+  otpExpiresAt        DateTime?
+  resetToken          String?
+  resetTokenExpiresAt DateTime?
+  createdAt           DateTime  @default(now()) @onCreate(now())
+  lastLoginAt         DateTime?
+}
