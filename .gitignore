@@ -37,6 +37,7 @@ yarn-error.log*
 *.db
 *.db-wal
 *.db-shm
+!src/prisma/template.db
 
 # vercel
 .vercel

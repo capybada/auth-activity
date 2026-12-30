@@ -1,12 +1,23 @@
 import 'dotenv/config';
+import fs from 'node:fs';
+import path from 'node:path';
 import sqlite from '@prisma/orm-sqlite/runtime';
 import { contractFromJson } from '@prisma/orm-sqlite/static';
 import type { Contract } from './contract.d.js';
 import contractJson from './contract.json' with { type: 'json' };
 
+const dbPath = process.env['DATABASE_URL'] ?? './dev.db';
+
+if (dbPath.startsWith('/tmp/') && !fs.existsSync(dbPath)) {
+  const templatePath = path.join(process.cwd(), 'src', 'prisma', 'template.db');
+  if (fs.existsSync(templatePath)) {
+    fs.copyFileSync(templatePath, dbPath);
+  }
+}
+
 export const contract = contractFromJson<Contract>(contractJson);
 
 export const db = sqlite({
   contract,
-  path: process.env['DATABASE_URL']!,
+  path: dbPath,
 });
