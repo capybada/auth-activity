@@ -8,10 +8,10 @@ import contractJson from './contract.json' with { type: 'json' };
 
 const dbPath = process.env['DATABASE_URL'] ?? './dev.db';
 
-if (dbPath.startsWith('/tmp/') && !fs.existsSync(dbPath)) {
+if (dbPath.startsWith('/tmp/') && !fs.existsSync(/*turbopackIgnore: true*/ dbPath)) {
   const templatePath = path.join(process.cwd(), 'src', 'prisma', 'template.db');
-  if (fs.existsSync(templatePath)) {
-    fs.copyFileSync(templatePath, dbPath);
+  if (fs.existsSync(/*turbopackIgnore: true*/ templatePath)) {
+    fs.copyFileSync(/*turbopackIgnore: true*/ templatePath, dbPath);
   }
 }
 

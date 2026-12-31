@@ -9,7 +9,8 @@ import { db } from '@/prisma/db';
 
 export const instant = false;
 
-function formatDate(date: string | Date) {
+function formatDate(date: string | Date | null | undefined) {
+  if (!date) return "Never";
   return new Date(date).toLocaleString("en-IN", {
     timeZone: "Asia/Kolkata",
     month: "short",
